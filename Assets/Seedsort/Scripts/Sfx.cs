@@ -1,0 +1,84 @@
+using UnityEngine;
+
+public static class Sfx
+{
+    const int Rate = 44100;
+    static AudioSource source;
+    static AudioClip drop, wrong, grow, win, lose, click;
+    static AudioClip[] steps;
+    static float volume = 1f;
+
+    public static float Volume
+    {
+        get => volume;
+        set
+        {
+            volume = Mathf.Clamp01(value);
+            AudioListener.volume = volume;
+            PlayerPrefs.SetFloat("Seedsort.Volume", volume);
+        }
+    }
+
+    static float Tone(float t, float f) => Mathf.Sin(t * Mathf.PI * 2f * f);
+
+    static float Pluck(float t, float k, float f) => (Tone(t, f) + 0.4f * Tone(t, f * 2f) + 0.15f * Tone(t, f * 3f)) * Mathf.Exp(-k * 7f) * 0.2f;
+
+    static void Ensure()
+    {
+        if (source) return;
+        var holder = new GameObject("Sfx");
+        Object.DontDestroyOnLoad(holder);
+        source = holder.AddComponent<AudioSource>();
+        source.playOnAwake = false;
+        volume = PlayerPrefs.GetFloat("Seedsort.Volume", 0.8f);
+        AudioListener.volume = volume;
+
+        float[] scale = { 392f, 440f, 493.9f, 587.3f, 659.3f, 784f, 880f, 987.8f };
+        steps = new AudioClip[scale.Length];
+        for (int i = 0; i < scale.Length; i++)
+        {
+            float f = scale[i];
+            steps[i] = Make(0.35f, (t, k) => Pluck(t, k, f));
+        }
+        drop = Make(0.3f, (t, k) => Tone(t, Mathf.Lerp(900f, 300f, k)) * (1f - k) * 0.15f);
+        wrong = Make(0.3f, (t, k) => (Tone(t, 196f) + Tone(t, 207.7f)) * (1f - k) * 0.15f);
+        grow = Make(0.7f, (t, k) =>
+        {
+            float f = k < 0.15f ? 523.3f : k < 0.3f ? 659.3f : 784f;
+            return Pluck(t, Mathf.Repeat(k, 0.15f) * 3f, f) * (k < 0.3f ? 1f : Mathf.Exp(-(k - 0.3f) * 3f));
+        });
+        win = Make(1.6f, (t, k) =>
+        {
+            float[] notes = { 523.3f, 659.3f, 784f, 1046.5f, 1318.5f };
+            int i = Mathf.Min(4, (int)(k * 7f));
+            return Pluck(t, k * 7f - i, notes[i]) * (i == 4 ? Mathf.Exp(-(k - 0.57f) * 3f) * 5f : 1f) * 0.9f;
+        });
+        lose = Make(1.2f, (t, k) => Pluck(t, k * 0.6f, Mathf.Lerp(392f, 196f, k)));
+        click = Make(0.05f, (t, k) => Tone(t, 1400f) * (1f - k) * 0.15f);
+    }
+
+    static AudioClip Make(float seconds, System.Func<float, float, float> f)
+    {
+        int n = Mathf.CeilToInt(seconds * Rate);
+        var data = new float[n];
+        for (int i = 0; i < n; i++) data[i] = Mathf.Clamp(f(i / (float)Rate, i / (float)n), -1f, 1f);
+        var clip = AudioClip.Create("sfx", n, 1, Rate, false);
+        clip.SetData(data, 0);
+        return clip;
+    }
+
+    static void Play(AudioClip clip, float jitter = 0f)
+    {
+        source.pitch = 1f + Random.Range(-jitter, jitter);
+        source.PlayOneShot(clip);
+    }
+
+    public static void Init() => Ensure();
+    public static void Drop() { Ensure(); Play(drop); }
+    public static void Step(int i) { Ensure(); Play(steps[Mathf.Clamp(i, 0, steps.Length - 1)]); }
+    public static void Wrong() { Ensure(); Play(wrong); }
+    public static void Grow() { Ensure(); Play(grow); }
+    public static void Win() { Ensure(); Play(win); }
+    public static void Lose() { Ensure(); Play(lose); }
+    public static void Click() { Ensure(); Play(click); }
+}
