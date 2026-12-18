@@ -133,6 +133,49 @@ public class SeedTree
         return steps;
     }
 
+    public Node Min() => Extreme(true);
+
+    public Node Max() => Extreme(false);
+
+    Node Extreme(bool left)
+    {
+        var n = Root;
+        while (n != null && (left ? n.Left : n.Right) != null) n = left ? n.Left : n.Right;
+        return n;
+    }
+
+    public Node Next(int value)
+    {
+        var node = Find(value);
+        if (node == null) return null;
+        if (node.Right != null) return Successor(node);
+        Node last = null;
+        for (var n = Root; n != node; n = value < n.Value ? n.Left : n.Right)
+            if (value < n.Value) last = n;
+        return last;
+    }
+
+    public List<Step> PathToNext(int value)
+    {
+        var node = Find(value);
+        var next = Next(value);
+        if (next == null) return new List<Step>();
+        if (node.Right == null) return PathToFind(next.Value);
+        var steps = PathToFind(value);
+        steps.RemoveAt(steps.Count - 1);
+        steps.Add(Step.Right);
+        for (var n = node.Right; n.Left != null; n = n.Left) steps.Add(Step.Left);
+        steps.Add(Step.Here);
+        return steps;
+    }
+
+    public static int BestHeight(int count)
+    {
+        int h = 0;
+        while ((1 << h) - 1 < count) h++;
+        return h;
+    }
+
     public Dictionary<Node, (float x, int depth)> Layout()
     {
         var result = new Dictionary<Node, (float, int)>();

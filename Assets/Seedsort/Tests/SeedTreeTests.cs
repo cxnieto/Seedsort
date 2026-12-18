@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using NUnit.Framework;
 
@@ -94,7 +95,8 @@ public class SeedTreeTests
                 var path = Chapters.Path(t, task);
                 if (task.Kind == TaskKind.Plant) Assert.IsNotNull(t.Insert(task.Value), $"{level.Name}: {task.Value}");
                 if (task.Kind == TaskKind.Prune) Assert.IsTrue(t.Delete(task.Value), $"{level.Name}: {task.Value}");
-                if (task.Kind != TaskKind.Plant && t.Count > 0) Assert.IsNotEmpty(path);
+                if (task.Kind != TaskKind.Plant && t.Count > 0) Assert.IsNotEmpty(path, $"{level.Name}: {task.Kind} {task.Value}");
+                if (task.Kind is TaskKind.Next or TaskKind.Least or TaskKind.Most) Assert.AreEqual(Step.Here, path[^1], level.Name);
             }
             Assert.LessOrEqual(t.Height(), 6, level.Name);
         }
@@ -107,5 +109,62 @@ public class SeedTreeTests
         Assert.AreEqual(0, Chapters.Stars(5));
         Assert.Greater(Chapters.GroveTime(0), Chapters.GroveTime(20));
         Assert.GreaterOrEqual(Chapters.GroveTime(999), 3.5f);
+    }
+
+    [Test]
+    public void SmallestAndBiggestSitAtTheEdges()
+    {
+        var t = SeedTree.From(Sample);
+        Assert.AreEqual(20, t.Min().Value);
+        Assert.AreEqual(80, t.Max().Value);
+        Assert.IsNull(new SeedTree().Min());
+        CollectionAssert.AreEqual(new[] { Step.Left, Step.Left, Step.Here }, Chapters.Path(t, new SeedTask(TaskKind.Least, 0)));
+        CollectionAssert.AreEqual(new[] { Step.Here }, Chapters.Path(SeedTree.From(new[] { 5, 9 }), new SeedTask(TaskKind.Least, 0)));
+    }
+
+    [Test]
+    public void NextMatchesTheSortedOrder()
+    {
+        var t = SeedTree.From(new[] { 50, 30, 70, 20, 40, 60, 80, 35, 45, 65 });
+        var sorted = t.InOrder();
+        for (int i = 0; i < sorted.Count - 1; i++) Assert.AreEqual(sorted[i + 1], t.Next(sorted[i]).Value);
+        Assert.IsNull(t.Next(80));
+        Assert.IsNull(t.Next(33));
+    }
+
+    [Test]
+    public void NextPathGoesRightThenLeftOrBackUp()
+    {
+        var t = SeedTree.From(new[] { 50, 30, 70, 20, 40, 60, 80, 35, 45, 65 });
+        CollectionAssert.AreEqual(new[] { Step.Left, Step.Right, Step.Left, Step.Here }, t.PathToNext(30));
+        CollectionAssert.AreEqual(new[] { Step.Here }, t.PathToNext(45));
+        CollectionAssert.AreEqual(new[] { Step.Left, Step.Here }, t.PathToNext(20));
+        CollectionAssert.IsEmpty(t.PathToNext(80));
+    }
+
+    [TestCase(0, 0)]
+    [TestCase(1, 1)]
+    [TestCase(3, 2)]
+    [TestCase(7, 3)]
+    [TestCase(8, 4)]
+    public void BestHeightIsTheBalancedOne(int count, int expected)
+    {
+        Assert.AreEqual(expected, SeedTree.BestHeight(count));
+    }
+
+    [Test]
+    public void RandomTasksAreAlwaysPlayable()
+    {
+        var random = new Random(3);
+        var t = SeedTree.From(new[] { 50 });
+        for (int i = 0; i < 400; i++)
+        {
+            var task = Chapters.RandomTask(t, () => (float)random.NextDouble(), 15);
+            var path = Chapters.Path(t, task);
+            Assert.IsNotEmpty(path, $"{task.Kind} {task.Value}");
+            if (task.Kind == TaskKind.Plant) Assert.IsNotNull(t.Insert(task.Value));
+            if (task.Kind == TaskKind.Prune && t.Count > 1) t.Delete(task.Value);
+            Assert.LessOrEqual(t.Count, 15);
+        }
     }
 }
