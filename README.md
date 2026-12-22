@@ -2,6 +2,8 @@
 
 A puzzle game about binary search trees, drawn like an old herbarium. Every seed has a number. Smaller goes left, bigger goes right, and you guide each one down the roots to the right spot.
 
+![Pruning the root](Docs/prune.jpg)
+
 Each plate in the herbarium is a level:
 
 - **Plant**: insert the seed where it belongs
@@ -12,6 +14,10 @@ Each plate in the herbarium is a level:
 **Endless Grove** mixes everything against the clock. Three mistakes and the grove rests.
 
 It started as a BST visualizer I made for my data structures class. I liked watching the tree grow, so I turned it into a game.
+
+| | |
+|---|---|
+| ![Menu](Docs/menu.jpg) | ![The herbarium](Docs/herbarium.jpg) |
 
 ## Controls
 
