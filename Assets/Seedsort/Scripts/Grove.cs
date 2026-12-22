@@ -128,7 +128,7 @@ public class Grove : MonoBehaviour
             cardImages[i] = card.GetComponent<Image>();
             ui.Label(card, "Pl. " + Roman[i], 26, Ui.TopLeft, new Vector2(22f, 16f), new Vector2(200f, 36f), Ui.Sepia, Ui.Face.Italic, TextAnchor.MiddleLeft);
             ui.Picture(card, Ui.Sprite(Pod(level.Chapter)), Ui.Top, new Vector2(0f, 56f), new Vector2(118f, 118f));
-            ui.Label(card, level.Name, 34, Ui.Top, new Vector2(0f, 180f), new Vector2(236f, 80f), Ui.Ink);
+            ui.Label(card, level.Name, level.Name.Length > 12 ? 28 : 34, Ui.Top, new Vector2(0f, 180f), new Vector2(236f, 80f), Ui.Ink);
             cardDetails[i] = ui.Label(card, "", 18, Ui.Top, new Vector2(0f, 252f), new Vector2(236f, 26f), Ui.Sepia, Ui.Face.Typed);
             cardFlowers[i] = new Image[3];
             for (int f = 0; f < 3; f++) cardFlowers[i][f] = ui.Picture(card, flowerOff, Ui.Top, new Vector2((f - 1) * 54f, 280f), new Vector2(50f, 50f));
@@ -146,7 +146,7 @@ public class Grove : MonoBehaviour
         header = ui.Label(label, "", 20, Ui.TopLeft, new Vector2(42f, 34f), new Vector2(536f, 30f), Ui.Sepia, Ui.Face.Typed, TextAnchor.MiddleLeft);
         ui.Picture(label, null, Ui.TopLeft, new Vector2(42f, 70f), new Vector2(536f, 3f), Ui.Fade(Ui.Sepia, 0.7f));
         verb = ui.Label(label, "", 40, Ui.TopLeft, new Vector2(42f, 82f), new Vector2(330f, 60f), Ui.Ink, Ui.Face.Typed, TextAnchor.MiddleLeft);
-        value = ui.Label(label, "", 130, Ui.TopRight, new Vector2(-40f, 50f), new Vector2(260f, 140f), Ui.Indigo, Ui.Face.Hand, TextAnchor.MiddleRight);
+        value = ui.Label(label, "", 130, Ui.TopRight, new Vector2(-66f, 50f), new Vector2(260f, 140f), Ui.Indigo, Ui.Face.Hand, TextAnchor.MiddleRight);
         hint = ui.Label(label, "", 23, Ui.TopLeft, new Vector2(42f, 172f), new Vector2(536f, 70f), Ui.Ink, Ui.Face.Typed, TextAnchor.UpperLeft);
         ui.Picture(label, null, Ui.TopLeft, new Vector2(42f, 250f), new Vector2(536f, 3f), Ui.Fade(Ui.Sepia, 0.7f));
         meta = ui.Label(label, "", 22, Ui.TopLeft, new Vector2(42f, 260f), new Vector2(536f, 34f), Ui.Sepia, Ui.Face.Typed, TextAnchor.MiddleLeft);

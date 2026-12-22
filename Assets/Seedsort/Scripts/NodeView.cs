@@ -65,6 +65,12 @@ public class NodeView : MonoBehaviour
             to = from + (to - from) * k;
         }
         Vector3 a = from + Vector3.up * 0.62f, b = parent ? new Vector3(from.x, (from.y + to.y) * 0.5f + 0.2f, 0f) : (from + to) * 0.5f + Vector3.right * 0.12f, c = to;
+        if (parent)
+        {
+            Vector3 side = b - to;
+            side.z = 0f;
+            c = to + side.normalized * (0.52f * parent.transform.localScale.x);
+        }
         for (int i = 0; i < Segments; i++)
         {
             float t = i / (Segments - 1f);
