@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a88659757345d04da495b73d2e550fd, type: 3}
+  m_Name: Herbarium
+  m_EditorClassIdentifier: Seedsort.Game::Herbarium
+  chapters:
+  - {fileID: 11400000, guid: a783d108426887948b433583553f26b1, type: 2}
+  - {fileID: 11400000, guid: 29b443605cfca6249a94a04ec4caa24e, type: 2}
+  - {fileID: 11400000, guid: 585f98a777aefc841b667cd82f87a419, type: 2}
+  - {fileID: 11400000, guid: ee184faa004524040997068283c847a2, type: 2}
+  - {fileID: 11400000, guid: 23ac232fc5a09ed43843c975ff2168cf, type: 2}
+  - {fileID: 11400000, guid: a0c7c1548e66ca9418b52fb32c3584c8, type: 2}
+  - {fileID: 11400000, guid: c005328576f811e4e8601e82d70d3ef0, type: 2}
+  - {fileID: 11400000, guid: ea310db742f3ff24eb7180210e205fa8, type: 2}
+  menuSong: {fileID: 8300000, guid: e879b087313fb794283c8a0b7ee86d9e, type: 3}
+  groveSong: {fileID: 8300000, guid: d245cebb5abea604d86ec0cb09b90594, type: 3}

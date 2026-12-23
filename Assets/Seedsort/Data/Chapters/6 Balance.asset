@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a7eb51c63327404aaea94e8a83c5e68, type: 3}
+  m_Name: 6 Balance
+  m_EditorClassIdentifier: Seedsort.Game::ChapterCard
+  title: Balance
+  plant: Little pine
+  text: A tree that grows crooked can be turned straight again.
+  growth:
+  - {fileID: 21300000, guid: 829732415650dcd4988201ea19fa498f, type: 3}
+  - {fileID: 21300000, guid: 0d90d4646ce555641a990c1bed13e59b, type: 3}
+  - {fileID: 21300000, guid: 59dbf53bec4a1794795eee21cf2766ff, type: 3}
+  - {fileID: 21300000, guid: 61ed690945c86704cbbe553e6884ff4d, type: 3}
+  wash: {r: 0.78431374, g: 0.9019608, b: 0.84705883, a: 1}
+  song: {fileID: 8300000, guid: f3377accd6f441343ac8315c3b135be1, type: 3}
+  plates:
+  - title: Too Tall
+    line: avl notes 30 20 | plant 10 | plant 40 | plant 50
+  - title: The Other Side
+    line: avl notes 10 20 | plant 30 | plant 5 | plant 2
+  - title: The Bend
+    line: avl notes 30 10 | plant 20 | plant 40 | plant 35
+  - title: Straight or Not
+    line: avl notes 50 30 70 | plant 20 | plant 40 | plant 10 | plant 60
+  - title: No Notes
+    line: avl 50 30 70 20 40 | plant 10 | plant 60 | plant 80 | plant 90
+  - title: Counting Up
+    line: avl 10 20 30 | plant 40 | plant 50 | plant 60 | plant 70
+  - title: Zigzag
+    line: avl 50 20 80 10 30 | plant 25 | plant 90 | plant 85 | plant 5
+  - title: Tall Order
+    line: avl 40 20 60 10 30 50 70 | plant 25 | plant 27 | plant 65 | plant 67 |
+      plant 5 | plant 2

@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a7eb51c63327404aaea94e8a83c5e68, type: 3}
+  m_Name: 1 Plant
+  m_EditorClassIdentifier: Seedsort.Game::ChapterCard
+  title: Plant
+  plant: Sweet pea
+  text: Smaller goes left, bigger goes right, until there is an empty spot.
+  growth:
+  - {fileID: 21300000, guid: b2a7bbd3ae38ed744b4b06038b77bcd2, type: 3}
+  - {fileID: 21300000, guid: 45dc8c31f05bc1e4d9d45a4920664fd4, type: 3}
+  - {fileID: 21300000, guid: 2970d224848c2624295e899516e624b4, type: 3}
+  - {fileID: 21300000, guid: 7af6409081adf4a40a9cf918ff0c7c4a, type: 3}
+  wash: {r: 1, g: 1, b: 1, a: 1}
+  song: {fileID: 8300000, guid: fe6ec8b8b5836b442b13ff10fb84d542, type: 3}
+  plates:
+  - title: First Sprout
+    line: bst 50 | plant 30 | plant 70 | plant 20 | plant 40 | plant 60 | plant 80
+  - title: Crooked Branch
+    line: bst 15 | plant 8 | plant 23 | plant 4 | plant 12 | plant 19 | plant 27
+      | plant 2 | plant 6
+  - title: Long Climb
+    line: bst 10 | plant 20 | plant 30 | plant 40 | plant 35 | plant 25 | plant 15
+      | plant 5
+  - title: Two Sides
+    line: bst 48 12 80 | plant 30 | plant 60 | plant 5 | plant 95 | plant 21 | plant
+      70
+  - title: Neighbours
+    line: bst 40 20 60 | plant 39 | plant 41 | plant 19 | plant 61 | plant 38 | plant
+      42
+  - title: Wild Grove
+    line: bst 42 | plant 17 | plant 65 | plant 9 | plant 31 | plant 50 | plant 88
+      | plant 25 | plant 36 | plant 58 | plant 72
+  - title: Downhill
+    line: bst 90 | plant 80 | plant 70 | plant 60 | plant 65 | plant 75 | plant 85
+      | plant 95
+  - title: Full Bed
+    line: bst 52 26 78 13 39 65 91 | plant 6 | plant 45 | plant 84 | plant 20 | plant
+      97 | plant 33 | plant 59 | plant 71

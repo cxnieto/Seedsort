@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a7eb51c63327404aaea94e8a83c5e68, type: 3}
+  m_Name: 3 Climb
+  m_EditorClassIdentifier: Seedsort.Game::ChapterCard
+  title: Climb
+  plant: Ivy
+  text: The smallest, the biggest, and who comes next.
+  growth:
+  - {fileID: 21300000, guid: f396d636c021ed84cbb51160af38783c, type: 3}
+  - {fileID: 21300000, guid: c2db894fce15a70429f54a6fbbc45850, type: 3}
+  - {fileID: 21300000, guid: 0ae2daf13820ec74c99ba8d6e034557b, type: 3}
+  - {fileID: 21300000, guid: 79b61e43fedff474294c618e62104819, type: 3}
+  wash: {r: 0.76862746, g: 0.84705883, b: 0.9490196, a: 1}
+  song: {fileID: 8300000, guid: fe6ec8b8b5836b442b13ff10fb84d542, type: 3}
+  plates:
+  - title: Low and High
+    line: bst 50 30 70 20 40 60 80 35 90 | least | most | plant 10 | least | plant
+      95 | most
+  - title: Next of Kin
+    line: bst 50 30 70 20 40 60 80 35 45 65 | next 30 | next 45 | next 60 | next
+      20 | next 70 | next 40
+  - title: The One Before
+    line: bst 50 30 70 20 40 60 80 35 45 65 | before 50 | before 35 | before 80 |
+      before 60 | before 30 | before 70
+  - title: Up the Stem
+    line: bst 40 10 80 20 60 30 70 25 65 | next 30 | next 25 | before 60 | next 40
+      | before 40 | most
+  - title: Shuffle
+    line: bst 33 14 58 7 21 46 77 18 | next 21 | plant 40 | next 33 | before 46 |
+      plant 28 | next 21 | least
+  - title: Edges
+    line: bst 50 25 75 10 90 5 95 15 85 | least | next 5 | before 95 | most | next
+      15 | before 85
+  - title: Ladder
+    line: bst 55 27 83 13 41 69 97 34 48 62 76 | next 48 | before 62 | next 69 |
+      before 34 | next 27 | before 83 | next 76

@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a7eb51c63327404aaea94e8a83c5e68, type: 3}
+  m_Name: 2 Find
+  m_EditorClassIdentifier: Seedsort.Game::ChapterCard
+  title: Find
+  plant: Fern
+  text: Every step throws half of the tree away.
+  growth:
+  - {fileID: 21300000, guid: 172e428b9cc0c2c4ba06a8d4a10667ce, type: 3}
+  - {fileID: 21300000, guid: d1a3e7130408f884993de13adf6b793e, type: 3}
+  - {fileID: 21300000, guid: ec273919739319b4c9f68f9ecbace510, type: 3}
+  - {fileID: 21300000, guid: c43530daf800f2a43ab11a3d4f4810be, type: 3}
+  wash: {r: 0.8117647, g: 0.9098039, b: 0.78431374, a: 1}
+  song: {fileID: 8300000, guid: fe6ec8b8b5836b442b13ff10fb84d542, type: 3}
+  plates:
+  - title: Lost Seeds
+    line: bst 50 30 70 20 40 60 80 | find 60 | find 20 | find 45 | find 80 | find
+      10
+  - title: Deep Roots
+    line: bst 42 17 65 9 31 50 88 25 36 58 72 | find 36 | find 58 | find 26 | find
+      9 | find 90 | find 72
+  - title: Not Here
+    line: bst 50 25 75 12 37 62 87 | find 13 | find 61 | find 38 | find 88 | find
+      49 | find 51
+  - title: One Long Branch
+    line: bst 5 10 15 20 25 30 35 40 | find 40 | find 22 | find 5 | find 41
+  - title: Plant and Find
+    line: bst 44 22 66 | plant 33 | find 33 | plant 55 | find 54 | plant 11 | find
+      11 | find 12
+  - title: The Same Path
+    line: bst 60 30 90 15 45 75 99 38 52 | find 38 | find 52 | find 45 | find 40
+      | find 53 | find 99
+  - title: Haystack
+    line: bst 50 24 76 12 36 62 88 6 18 30 42 56 68 82 94 | find 30 | find 69 | find
+      94 | find 1 | find 56 | find 43 | find 18

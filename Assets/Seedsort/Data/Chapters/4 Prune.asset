@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a7eb51c63327404aaea94e8a83c5e68, type: 3}
+  m_Name: 4 Prune
+  m_EditorClassIdentifier: Seedsort.Game::ChapterCard
+  title: Prune
+  plant: Rose
+  text: Cut a seed out and leave the rest in order.
+  growth:
+  - {fileID: 21300000, guid: 1b636102921c2b247bdf82d855fb6e77, type: 3}
+  - {fileID: 21300000, guid: b6efccef2623645449f498c6a58a329c, type: 3}
+  - {fileID: 21300000, guid: e5caa6220a713de419c8e7ae29fc0cf3, type: 3}
+  - {fileID: 21300000, guid: a2e7b8e9258d69046a1056bc67ff6efc, type: 3}
+  wash: {r: 0.9647059, g: 0.8117647, b: 0.7764706, a: 1}
+  song: {fileID: 8300000, guid: f3377accd6f441343ac8315c3b135be1, type: 3}
+  plates:
+  - title: First Prune
+    line: bst 50 30 70 20 40 60 80 | prune 20 | prune 30 | prune 70
+  - title: Heartwood
+    line: bst 50 30 70 20 40 60 80 65 75 | prune 50 | prune 60 | prune 40
+  - title: One Child
+    line: bst 45 20 70 10 60 5 65 | prune 10 | prune 70 | prune 20 | prune 60
+  - title: Two Children
+    line: bst 50 25 75 12 37 62 87 30 43 80 | prune 25 | prune 75 | prune 50 | prune
+      30
+  - title: Cut the Top
+    line: bst 40 20 60 10 30 50 70 | prune 40 | prune 50 | prune 60 | prune 70
+  - title: Graft
+    line: bst 48 24 72 36 60 | prune 48 | plant 48 | prune 24 | plant 24 | prune
+      60 | find 24
+  - title: Old Oak
+    line: bst 44 22 66 11 33 55 77 28 38 60 70 90 | plant 35 | find 60 | next 38
+      | prune 22 | plant 62 | least | prune 66 | find 28 | prune 44

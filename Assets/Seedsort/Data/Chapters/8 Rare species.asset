@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a7eb51c63327404aaea94e8a83c5e68, type: 3}
+  m_Name: 8 Rare species
+  m_EditorClassIdentifier: Seedsort.Game::ChapterCard
+  title: Rare species
+  plant: Passion flower
+  text: Trees in two colours, and trees made of letters.
+  growth:
+  - {fileID: 21300000, guid: 036b9e3601110ae429a89ae404fa8bb0, type: 3}
+  - {fileID: 21300000, guid: f2eca5236393ef24e8741e97f8884be8, type: 3}
+  - {fileID: 21300000, guid: 7a66aeea8b9e6f545b2685af7c719749, type: 3}
+  - {fileID: 21300000, guid: cdc2a31fc4bd897498a68a8df01e69df, type: 3}
+  wash: {r: 0.84705883, g: 0.8235294, b: 0.95686275, a: 1}
+  song: {fileID: 8300000, guid: 7090ed80b7250e0488cfb4eb34738b2d, type: 3}
+  plates:
+  - title: Red Seeds
+    line: rb 20 10 30 | plant 5 | plant 15 | plant 25
+  - title: A Red Uncle
+    line: rb 40 20 60 | plant 10 | plant 30 | plant 5
+  - title: Black Uncle
+    line: rb 30 20 | plant 10 | plant 5 | plant 2
+  - title: Letters
+    line: trie car | plant cat | plant can | plant dog | find cat | find cap
+  - title: Shared Stem
+    line: trie pin pine | plant pinto | find pine | plant plum | find pi | count
+      pi
+  - title: Two Colours
+    line: rb 50 30 70 20 | plant 10 | plant 80 | plant 90 | plant 25 | plant 85
+  - title: Dictionary
+    line: trie sea set sun | plant seed | count se | find sun | plant son | find
+      so | count s | plant tea

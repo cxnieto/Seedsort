@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a7eb51c63327404aaea94e8a83c5e68, type: 3}
+  m_Name: 7 Heap
+  m_EditorClassIdentifier: Seedsort.Game::ChapterCard
+  title: Heap
+  plant: Prickly pear
+  text: The smallest always waits on top. The rest does not matter.
+  growth:
+  - {fileID: 21300000, guid: afa68bbe98df0f149b01dc4b98b5ab8d, type: 3}
+  - {fileID: 21300000, guid: 0b08d7d079db9c549b75e3df37943a98, type: 3}
+  - {fileID: 21300000, guid: 512ced161bd3b794e89815545ffd2b11, type: 3}
+  - {fileID: 21300000, guid: b1106782a1e52c54d8a51d82e070bc0f, type: 3}
+  wash: {r: 0.95686275, g: 0.8784314, b: 0.65882355, a: 1}
+  song: {fileID: 8300000, guid: d114def01ba3b494e812ba9ccbf00df4, type: 3}
+  plates:
+  - title: Climb Up
+    line: heap 10 20 30 | plant 5 | plant 25 | plant 8
+  - title: Stay There
+    line: heap 4 9 7 | plant 12 | plant 3 | plant 15 | plant 6
+  - title: Take the Top
+    line: heap 5 12 8 20 15 | take | take
+  - title: Give and Take
+    line: heap 6 14 9 22 | plant 4 | take | plant 7 | take
+  - title: Two by Two
+    line: heap 3 11 5 18 16 9 7 | take | take | take
+  - title: Late Arrival
+    line: heap 20 35 25 50 40 30 | plant 10 | plant 22 | plant 5 | take
+  - title: Queue
+    line: heap 8 13 21 34 27 | plant 1 | take | plant 9 | take | take | plant 2
+  - title: Bottomless
+    line: heap 2 6 4 15 11 9 8 30 | take | plant 5 | take | take | plant 1 | take

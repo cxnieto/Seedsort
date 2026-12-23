@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a7eb51c63327404aaea94e8a83c5e68, type: 3}
+  m_Name: 5 Walk
+  m_EditorClassIdentifier: Seedsort.Game::ChapterCard
+  title: Walk
+  plant: Foxglove
+  text: The same tree, read in five different ways.
+  growth:
+  - {fileID: 21300000, guid: 355f0dc493648c5409fbc097d524a299, type: 3}
+  - {fileID: 21300000, guid: 4d5ae287607476b4689dfa5840c2b47a, type: 3}
+  - {fileID: 21300000, guid: 3e0c969aaf38f094488c6effa2bfa54a, type: 3}
+  - {fileID: 21300000, guid: 7473fda289cd1394185888bb431ca27b, type: 3}
+  wash: {r: 0.8901961, g: 0.8039216, b: 0.93333334, a: 1}
+  song: {fileID: 8300000, guid: d114def01ba3b494e812ba9ccbf00df4, type: 3}
+  plates:
+  - title: In Order
+    line: walk 40 20 60 10 30 | in
+  - title: Seed First
+    line: walk 40 20 60 10 30 | pre | in
+  - title: Seed Last
+    line: walk 40 20 60 10 30 | post | pre
+  - title: Row by Row
+    line: walk 50 30 70 20 40 60 80 | level
+  - title: Backwards
+    line: walk 50 30 70 20 40 60 80 | reverse | in
+  - title: A Crooked One
+    line: walk 30 10 50 20 40 25 45 | pre | post
+  - title: All the Ways
+    line: walk 35 15 55 5 25 45 65 | in | pre | post | level
+  - title: The Long Way
+    line: walk 50 24 76 12 36 62 88 30 42 70 | post | level | reverse
