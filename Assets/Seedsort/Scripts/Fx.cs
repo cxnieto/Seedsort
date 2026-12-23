@@ -53,7 +53,7 @@ public static class Fx
     {
         Ensure();
         leaves.transform.position = at;
-        leaves.Emit(count);
+        if (!Save.Calm) leaves.Emit(count);
     }
 
     public static void Ink(Vector3 at, int count = 8)

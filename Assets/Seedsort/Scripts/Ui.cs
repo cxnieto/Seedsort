@@ -29,14 +29,18 @@ public class Ui
         var scaler = go.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scaler.matchWidthOrHeight = 0.5f;
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
         Root = (RectTransform)go.transform;
     }
 
+    static readonly System.Collections.Generic.Dictionary<string, Sprite> made = new();
+
     public static Sprite Sprite(string name, float border = 0f)
     {
+        string key = name + border;
+        if (made.TryGetValue(key, out var old) && old) return old;
         var tex = Resources.Load<Texture2D>("UI/" + name);
-        return UnityEngine.Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), Middle, 100f, 0, SpriteMeshType.FullRect, Vector4.one * border);
+        return made[key] = UnityEngine.Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), Middle, 100f, 0, SpriteMeshType.FullRect, Vector4.one * border);
     }
 
     public RectTransform Box(Transform parent, string name, Vector2 anchor, Vector2 at, Vector2 size)
@@ -77,14 +81,15 @@ public class Ui
     public Text Label(Transform parent, string text, int size, Vector2 anchor, Vector2 at, Vector2 box, Color color, Face face = Face.Title, TextAnchor align = TextAnchor.MiddleCenter)
     {
         var label = Box(parent, "Label", anchor, at, box).gameObject.AddComponent<Text>();
-        label.text = text;
+        label.text = L.T(text);
         label.font = face switch { Face.Title => title, Face.Typed => typed, Face.Hand => hand, _ => italic };
         label.fontSize = size;
         label.color = color;
         label.alignment = align;
         label.raycastTarget = false;
         label.horizontalOverflow = HorizontalWrapMode.Wrap;
-        label.verticalOverflow = VerticalWrapMode.Overflow;
+        label.verticalOverflow = VerticalWrapMode.Truncate;
+        (label.resizeTextForBestFit, label.resizeTextMinSize, label.resizeTextMaxSize) = (true, 14, size);
         label.lineSpacing = face == Face.Typed ? 0.9f : 1f;
         return label;
     }
@@ -99,8 +104,7 @@ public class Ui
         button.targetGraphic = image;
         button.transition = Selectable.Transition.None;
         button.face = face;
-        button.label = Label(face, text, Mathf.RoundToInt(46 * scale), Middle, new Vector2(20f * scale, 2f), new Vector2(320f, 90f) * scale, Ink);
-        button.label.horizontalOverflow = HorizontalWrapMode.Overflow;
+        button.label = Label(face, text, Mathf.RoundToInt(46 * scale), Middle, new Vector2(22f * scale, 2f), new Vector2(310f, 84f) * scale, Ink);
         button.onClick.AddListener(Sfx.Click);
         button.onClick.AddListener(action);
         return button;
@@ -111,5 +115,24 @@ public class Ui
         var image = Picture(parent, Sprite(sprite, 44f), anchor, at, size);
         image.raycastTarget = true;
         return image.rectTransform;
+    }
+
+    /// A sheet of paper that can be chosen: whatever goes on it moves with it.
+    public TagButton Sheet(Transform parent, Vector2 at, Vector2 size, UnityAction action, string sprite = "card")
+    {
+        var root = Box(parent, "Sheet", TopLeft, at, size);
+        var face = Box(root, "Face", Middle, Vector2.zero, size);
+        var image = Picture(face, Sprite(sprite, 44f), Middle, Vector2.zero, size);
+        image.raycastTarget = true;
+        var b = root.gameObject.AddComponent<TagButton>();
+        (b.targetGraphic, b.transition, b.face, b.sheet) = (image, Selectable.Transition.None, face, true);
+        b.onClick.AddListener(Sfx.Click);
+        if (action != null) b.onClick.AddListener(action);
+        return b;
+    }
+
+    public void Flowers(Transform parent, Vector2 anchor, Vector2 at, int on, float size, int of = 3)
+    {
+        for (int i = 0; i < of; i++) Picture(parent, Sprite(i < on ? "flower_on" : "flower_off"), anchor, at + Vector2.right * ((anchor.x == 0.5f ? i - (of - 1) * 0.5f : i) * size * 1.05f), Vector2.one * size);
     }
 }

@@ -6,7 +6,9 @@ public class TagButton : Button
 {
     [System.NonSerialized] public RectTransform face;
     [System.NonSerialized] public Text label;
-    [System.NonSerialized] public bool hoverSelect = true;
+    [System.NonSerialized] public bool hoverSelect = true, sheet;
+    /// Chosen with the keyboard while the pointer is somewhere else.
+    public bool Marked { get; set; }
     float lift, press;
     bool lit, held;
 
@@ -60,10 +62,10 @@ public class TagButton : Button
     {
         if (!face) return;
         float dt = Time.unscaledDeltaTime;
-        lift = Mathf.MoveTowards(lift, (lit || !hoverSelect && IsHighlighted()) && interactable ? 1f : 0f, dt * 6f);
+        lift = Mathf.MoveTowards(lift, (lit || Marked || !hoverSelect && IsHighlighted()) && interactable ? 1f : 0f, dt * 6f);
         press = held ? 1f : Mathf.MoveTowards(press, 0f, dt * 6f);
-        face.anchoredPosition = new Vector2(lift * 10f, -press * 5f);
-        face.localRotation = Quaternion.Euler(0f, 0f, lift * 2f - press * 1f);
-        if (targetGraphic) targetGraphic.color = interactable ? Color.white : Ui.Fade(Color.white, 0.45f);
+        face.anchoredPosition = sheet ? new Vector2(0f, lift * 7f - press * 5f) : new Vector2(lift * 10f, -press * 5f);
+        face.localRotation = Quaternion.Euler(0f, 0f, sheet ? lift * -0.7f : lift * 2f - press * 1f);
+        if (targetGraphic) targetGraphic.color = !interactable ? Ui.Fade(Color.white, 0.45f) : sheet ? Color.Lerp(Color.white, new Color(1f, 0.9f, 0.66f), lift) : Color.white;
     }
 }
