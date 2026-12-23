@@ -70,7 +70,7 @@ public class Screens
     RectTransform Leaf(string title, Action goBack, out TagButton bye)
     {
         var p = Open(goBack);
-        ui.Cover(p, Ui.Fade(Ui.Paper, 0.9f));
+        ui.Cover(p, Ui.Fade(Ui.Paper, 0.97f));
         var s = ui.Box(p, "Leaf", Ui.Middle, Vector2.zero, new Vector2(1920f, 1080f));
         ui.Label(s, title, 78, Ui.Top, new Vector2(0f, 26f), new Vector2(1000f, 100f), Ui.Ink);
         ui.Picture(s, null, Ui.Top, new Vector2(0f, 128f), new Vector2(620f, 3f), Ui.Sepia);
@@ -128,7 +128,7 @@ public class Screens
             int c = i;
             bool open = Me.ChapterOpen(c);
             var b = ui.Sheet(s, new Vector2(54f + i * 228f, 156f), new Vector2(218f, 92f), () => { if (open) { chapter = c; Chapter(); } else Sfx.Wrong(); }, c == chapter ? "card_down" : "card");
-            ui.Label(b.face, game.Book.chapters[c].title, 32, Ui.Top, new Vector2(0f, 10f), new Vector2(194f, 44f), open ? Ui.Ink : Ui.Fade(Ui.Ink, 0.4f));
+            ui.Label(b.face, game.Book.chapters[c].title, 32, Ui.Top, new Vector2(0f, 10f), new Vector2(182f, 44f), open ? Ui.Ink : Ui.Fade(Ui.Ink, 0.4f));
             ui.Label(b.face, open ? Me.In(c) + " / " + Profile.Size(c) * 3 : "closed", 22, Ui.Top, new Vector2(0f, 50f), new Vector2(194f, 30f), Ui.Sepia, Face.Typed);
         }
         var card = game.Book.chapters[chapter];
@@ -201,8 +201,8 @@ public class Screens
             float x = 160f + i % 4 * 420f, y = i / 4 * 440f;
             // the pots are drawn 45 pixels above the end of the picture
             ui.Picture(s, c.growth[Mathf.Max(0, g - 1)], Ui.TopLeft, new Vector2(x + 20f, 166f + y), new Vector2(315f, 420f), g == 0 ? Ui.Fade(Color.white, 0.16f) : Color.white);
-            ui.Label(s, c.plant, 34, Ui.TopLeft, new Vector2(x - 10f, 586f + y - 4f), new Vector2(230f, 42f), Ui.Ink, Face.Title, TextAnchor.MiddleLeft);
-            ui.Label(s, Me.In(i) + "/" + Profile.Size(i) * 3, 26, Ui.TopLeft, new Vector2(x + 226f, 586f + y - 2f), new Vector2(120f, 40f), Ui.Sepia, Face.Typed, TextAnchor.MiddleRight);
+            ui.Label(s, c.plant, 34, Ui.TopLeft, new Vector2(x - 10f, 600f + y), new Vector2(230f, 42f), Ui.Ink, Face.Title, TextAnchor.MiddleLeft);
+            ui.Label(s, Me.In(i) + "/" + Profile.Size(i) * 3, 26, Ui.TopLeft, new Vector2(x + 226f, 602f + y), new Vector2(120f, 40f), Ui.Sepia, Face.Typed, TextAnchor.MiddleRight);
         }
         ui.Label(s, "Every plant grows with the flowers of its chapter", 30, Ui.TopLeft, new Vector2(330f, 52f), new Vector2(330f, 74f), Ui.Sepia, Face.Italic, TextAnchor.MiddleLeft);
         Focus(page, bye);
@@ -266,7 +266,7 @@ public class Screens
         ui.Label(card, head, 25, Ui.TopLeft, new Vector2(40f, 32f), new Vector2(516f, 38f), Ui.Sepia, Face.Typed, TextAnchor.MiddleLeft);
         ui.Picture(card, null, Ui.TopLeft, new Vector2(40f, 72f), new Vector2(512f, 2f), Ui.Sepia);
         task = ui.Label(card, "", 42, Ui.TopLeft, new Vector2(40f, 78f), new Vector2(340f, 70f), Ui.Ink, Face.Title, TextAnchor.MiddleLeft);
-        subject = ui.Label(card, "", 78, Ui.TopRight, new Vector2(-42f, 74f), new Vector2(200f, 86f), Ui.Indigo, Face.Hand, TextAnchor.MiddleRight);
+        subject = ui.Label(card, "", 78, Ui.TopRight, new Vector2(-62f, 74f), new Vector2(200f, 86f), Ui.Indigo, Face.Hand, TextAnchor.MiddleRight);
         about = ui.Label(card, "", 27, Ui.TopLeft, new Vector2(40f, 150f), new Vector2(512f, 66f), Ui.Ink, Face.Italic, TextAnchor.UpperLeft);
         ui.Picture(card, null, Ui.TopLeft, new Vector2(40f, 222f), new Vector2(512f, 2f), Ui.Sepia);
         progress = ui.Label(card, "", 24, Ui.TopLeft, new Vector2(40f, 226f), new Vector2(512f, 38f), Ui.Sepia, Face.Typed, TextAnchor.MiddleLeft);
@@ -435,7 +435,8 @@ public class Screens
         if (mode == Game.Way.Plate && game.Plate + 1 < Profile.Plates && Me.Open(game.Plate + 1)) Add("Next plate", "sage", game.Next);
         Add("Again", "manila", game.Again);
         if (mode == Game.Way.Plate) Add("Herbarium", "paper", () => { int ch = Profile.ChapterOf(game.Plate); game.Menu(); chapter = ch; Chapter(); }); else Add("Close the book", "paper", game.Menu);
-        if (mode == Game.Way.Plate)
+        if (mode != Game.Way.Plate) ui.Picture(c, game.Book.chapters[mode == Game.Way.Grove ? 5 : 7].growth[3], Ui.TopLeft, new Vector2(520f, 466f), new Vector2(330f, 440f));
+        else
         {
             int ch = Profile.ChapterOf(game.Plate), g = Me.Growth(ch);
             ui.Picture(c, game.Book.chapters[ch].growth[Mathf.Max(0, g - 1)], Ui.TopLeft, new Vector2(520f, 466f), new Vector2(330f, 440f), g == 0 ? Ui.Fade(Color.white, 0.18f) : Color.white);
@@ -454,11 +455,16 @@ public class Screens
         Open(null);
         number = 42;
         var c = ui.Card(page, Ui.TopRight, new Vector2(-40f, 34f), new Vector2(560f, 1012f));
+        void Arrow(float x, string text, int by)
+        {
+            var b = ui.Sheet(c, new Vector2(x, 206f), new Vector2(100f, 84f), () => Set(number + by));
+            ui.Label(b.face, text, 64, Ui.Middle, new Vector2(0f, 2f), new Vector2(80f, 76f), Ui.Ink, Face.Hand);
+        }
         ui.Label(c, "Free garden", 58, Ui.Top, new Vector2(0f, 24f), new Vector2(500f, 74f), Ui.Ink);
         ui.Tag(c, beds[game.Bed], Ui.Top, new Vector2(0f, 104f), "manila", game.NextBed, 0.92f);
-        ui.Tag(c, "–", Ui.TopLeft, new Vector2(34f, 218f), "paper", () => Set(number - 1), 0.34f).hoverSelect = true;
+        Arrow(40f, "–", -1);
+        Arrow(420f, "+", 1);
         typed = ui.Label(c, "42", 96, Ui.Top, new Vector2(0f, 198f), new Vector2(180f, 100f), Ui.Indigo, Face.Hand);
-        ui.Tag(c, "+", Ui.TopRight, new Vector2(-34f, 218f), "paper", () => Set(number + 1), 0.34f);
         var first = ui.Tag(c, "Plant it", Ui.Top, new Vector2(0f, 302f), "sage", () => game.PlantHere(number), 0.86f);
         ui.Tag(c, "Any seed", Ui.Top, new Vector2(0f, 394f), "sage", game.PlantAny, 0.86f);
         ui.Tag(c, game.Bed == 3 ? "Take the top" : "Prune it", Ui.Top, new Vector2(0f, 486f), "manila", () => game.PruneHere(number), 0.86f).interactable = game.Bed is 0 or 3;

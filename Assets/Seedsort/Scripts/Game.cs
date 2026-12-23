@@ -176,7 +176,7 @@ public class Game : MonoBehaviour
         if (rest > 0f && (rest -= Time.deltaTime) > 0f) return;
         if (Lesson.Over) { End(); return; }
         if (Lesson.Now == null) { Lesson.Go(); Changed(); return; }
-        if (asked != Lesson.Now) { asked = Lesson.Now; ui.Ask(); view.Light(null); Carry(); }
+        if (asked != Lesson.Now) { asked = Lesson.Now; ui.Ask(); ui.Hud(); view.Ask(asked.at, asked.slots); view.Light(null); Carry(); }
 #if UNITY_EDITOR
         if (Bot > 0f) { if ((think -= Time.deltaTime) <= 0f) { think = Bot; if (asked.Taps) Touch(asked.goal); else Pick(asked.right); } return; }
 #endif
