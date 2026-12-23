@@ -2,6 +2,7 @@
     "name": "Seedsort.Tests.EditMode",
     "references": [
         "Seedsort.Core",
+        "Seedsort.Game",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],
