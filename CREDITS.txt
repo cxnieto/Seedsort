@@ -1,0 +1,6 @@
+A game by Christian Xavier Nieto
+
+Fonts, under the SIL Open Font License 1.1 (the licences are in Assets/Seedsort/Resources/Fonts):
+IM FELL English and IM FELL English SC by Igino Marini
+Courier Prime by Alan Dague-Greene
+Caveat by Impallari Type
