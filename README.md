@@ -2,6 +2,8 @@
 
 A puzzle game about search trees, drawn like an old herbarium. Every seed has a number. Smaller goes left, bigger goes right, and you guide each one down the roots to the right spot.
 
+![Keeping a tree straight](Docs/balance.jpg)
+
 It started as a BST visualizer I made for my data structures class. I liked watching the tree grow, so I turned it into a game.
 
 ## What is in it
@@ -12,6 +14,10 @@ It started as a BST visualizer I made for my data structures class. I liked watc
 - A free garden to plant what you like and see the height and the four walks change
 - A greenhouse with a plant for every chapter. They grow with the flowers you press
 - 30 trophies, English and Spanish, mouse, keyboard and gamepad
+
+| | |
+|---|---|
+| ![The greenhouse](Docs/greenhouse.jpg) | ![A finished plate](Docs/prune.jpg) |
 
 Every wrong answer tells you why it was wrong.
 
