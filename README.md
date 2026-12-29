@@ -2,6 +2,8 @@
 
 A puzzle game about search trees, drawn like an old herbarium. Every seed has a number. Smaller goes left, bigger goes right, and you guide each one down the roots to the right spot.
 
+[**Download for Windows**](https://github.com/cxnieto/Seedsort/releases/latest): unzip it and open the game, there is nothing to install.
+
 ![Keeping a tree straight](Docs/balance.jpg)
 
 It started as a BST visualizer I made for my data structures class. I liked watching the tree grow, so I turned it into a game.
