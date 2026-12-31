@@ -314,3 +314,4 @@ your best yet = tu mejor marca
 {0} tasks = {0} tareas
 {0} tasks at your best = tu récord: {0} tareas
 {0} tasks done = {0} tareas hechas
+Follow the screen (VSync) = Seguir a la pantalla (VSync)

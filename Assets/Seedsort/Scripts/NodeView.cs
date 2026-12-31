@@ -22,12 +22,19 @@ public class NodeView : MonoBehaviour
     float grow, pulse, shake, phase, lift;
     Vector3 shakeDir;
     readonly Vector3[] points = new Vector3[Segments];
+    readonly SpriteRenderer[] sprigs = new SpriteRenderer[2];
 
     void Awake()
     {
         phase = Random.value * 10f;
         branch.positionCount = Segments;
         branch.transform.SetParent(transform.parent, false);
+        for (int i = 0; i < sprigs.Length; i++)
+        {
+            sprigs[i] = new GameObject("Leaf").AddComponent<SpriteRenderer>();
+            sprigs[i].transform.SetParent(branch.transform, false);
+            (sprigs[i].sprite, sprigs[i].sortingOrder) = (Ui.Sprite("sprig" + Random.Range(0, 3)), branch.sortingOrder);
+        }
     }
 
     void OnDestroy()
@@ -84,6 +91,16 @@ public class NodeView : MonoBehaviour
             points[i] = p;
         }
         branch.SetPositions(points);
+        // two leaves on every branch, one to each side, that open once it has grown
+        for (int i = 0; i < sprigs.Length; i++)
+        {
+            int at = i == 0 ? 5 : 9;
+            float side = i == 0 ? 1f : -1f, open = Mathf.SmoothStep(0f, 1f, grow * 2f - 1f), sway = Save.Calm ? 0f : Mathf.Sin(Time.time * 1.1f + phase + i * 2f) * 5f;
+            Vector3 way = points[at + 1] - points[at - 1];
+            sprigs[i].enabled = Up;
+            sprigs[i].transform.SetPositionAndRotation(points[at], Quaternion.Euler(0f, 0f, Mathf.Atan2(way.y, way.x) * Mathf.Rad2Deg - 90f + side * 58f + sway));
+            sprigs[i].transform.localScale = Vector3.one * (open * (0.34f + phase % 1f * 0.1f));
+        }
         branch.widthMultiplier = (Up ? 0.12f : 0.16f) * Mathf.SmoothStep(0f, 1f, grow);
     }
 }

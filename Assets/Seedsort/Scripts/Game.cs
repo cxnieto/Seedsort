@@ -10,6 +10,7 @@ public class Game : MonoBehaviour
     enum State { Menu, Lesson, Garden, Paused, Results }
     public enum Way { Plate, Grove, Day }
 
+    const int Cover = 8;
     const float FirstTime = 14f, LastTime = 5.5f;
 
     [SerializeField] Herbarium book;
@@ -33,6 +34,8 @@ public class Game : MonoBehaviour
     public bool More { get; private set; }
     public int Before { get; private set; }
     public List<int> Fresh { get; private set; } = new();
+    /// The day that was on the calendar when the lesson began: midnight does not change it halfway.
+    int dayOf;
     public static int Today => int.Parse(DateTime.Now.ToString("yyyyMMdd"));
 
     State state;
@@ -44,12 +47,18 @@ public class Game : MonoBehaviour
     int noted;
     string noteDoing = "";
     Color wash = Color.white;
+    SpriteRenderer sheet;
+    int page = Cover;
 
     void Awake()
     {
         Time.timeScale = 1f;
         Sfx.Init();
+        Save.Pace();
         ui = new Screens(this, cam);
+        sheet = new GameObject("Plate").AddComponent<SpriteRenderer>();
+        sheet.transform.SetParent(stains[0].transform.parent, false);
+        (sheet.sortingOrder, sheet.color) = (-9, Ui.Fade(Color.white, 0f));
         Menu();
     }
 
@@ -60,7 +69,7 @@ public class Game : MonoBehaviour
         Time.timeScale = 1f;
         state = State.Menu;
         Show(new Lesson("bst 50 25 75 12 37 62 88 30 70"));
-        Wash(Color.white);
+        Wash(Color.white, Cover);
         ui.Title();
         Sfx.Song(book.menuSong);
     }
@@ -75,7 +84,19 @@ public class Game : MonoBehaviour
         asked = null;
     }
 
-    public void Wash(Color c) => wash = c;
+    void Wash(Color c, int drawing) => (wash, page) = (c, drawing);
+
+    /// The old plate fades before the new one is laid down. Around a big tree it is only a ghost.
+    void Turn()
+    {
+        var next = Ui.Plate(page);
+        bool same = sheet.sprite == next;
+        float most = state == State.Menu ? 0.95f : Mathf.Lerp(0.7f, 0.35f, Mathf.InverseLerp(8f, 11f, cam.orthographicSize));
+        float a = Mathf.MoveTowards(sheet.color.a, same ? most : 0f, Time.unscaledDeltaTime * 2.5f);
+        if (!same && a <= 0f) sheet.sprite = next;
+        sheet.color = Ui.Fade(Color.white, a);
+        sheet.transform.localScale = new Vector3(Mathf.Max(1f, cam.aspect * 9f / 16f), 1f, 1f);
+    }
 
     void Begin(Lesson l, AudioClip song)
     {
@@ -91,14 +112,14 @@ public class Game : MonoBehaviour
     {
         (Mode, Plate, Clock, Before) = (Way.Plate, plate, 0f, Save.Me.Growth(Profile.ChapterOf(plate)));
         var c = book.chapters[Profile.ChapterOf(plate)];
-        Wash(c.wash);
+        Wash(c.wash, Profile.ChapterOf(plate));
         Begin(new Lesson(book.Plate(plate).line), c.song);
     }
 
     public void Grove()
     {
         (Mode, Leaves, Done, Clock) = (Way.Grove, 3, 0, 0f);
-        Wash(new Color(0.8f, 0.95f, 0.75f));
+        Wash(new Color(0.8f, 0.95f, 0.75f), 5);
         NextTree();
     }
 
@@ -119,8 +140,9 @@ public class Game : MonoBehaviour
     public void Day()
     {
         (Mode, Part, DaySlips, Clock) = (Way.Day, 0, 0, 0f);
-        day = Grower.Day(Today);
-        Wash(new Color(1f, 0.93f, 0.8f));
+        dayOf = Today;
+        day = Grower.Day(dayOf);
+        Wash(new Color(1f, 0.93f, 0.8f), 7);
         Begin(day[0], book.chapters[7].song);
     }
 
@@ -138,8 +160,12 @@ public class Game : MonoBehaviour
     {
         Time.timeScale = 1f;
         state = State.Lesson;
-        ui.Resume();
+        if (ui.Resume()) { ui.Play(); ui.Trail(); asked = null; }
     }
+
+    /// Nobody loses a leaf because somebody called.
+    void OnApplicationFocus(bool on) { if (!on && state == State.Lesson && !Application.isEditor) Pause(); }
+    void OnApplicationQuit() => Save.Write();
 
     public void Quit()
     {
@@ -154,11 +180,12 @@ public class Game : MonoBehaviour
 
     void Update()
     {
+        Controls.Tick();
         switch (state)
         {
             case State.Menu: if (Controls.Back) ui.Back(); break;
             case State.Lesson:
-                if (Controls.Pause) { Pause(); break; }
+                if (Controls.Pause || Controls.Lost) { Pause(); break; }
                 Clock += Time.deltaTime;
                 Teach();
                 break;
@@ -166,7 +193,7 @@ public class Game : MonoBehaviour
                 if (Controls.Back) { LeaveGarden(); break; }
                 Tend();
                 break;
-            case State.Paused: if (Controls.Pause) Resume(); break;
+            case State.Paused: if (Controls.Back) ui.Back(); else if (Controls.Pause) Resume(); break;
         }
         Frame();
     }
@@ -300,7 +327,7 @@ public class Game : MonoBehaviour
             case Way.Grove: me.Close(Lesson); More = Done > me.grove; me.grove = Mathf.Max(me.grove, Done); break;
             default:
                 DayScore = Profile.DayScore(DaySlips, Clock);
-                if (me.dailyDay != Today) { me.dailyDay = Today; me.dailyBest = 0; me.dailies++; }
+                if (me.dailyDay != dayOf) { me.dailyDay = dayOf; me.dailyBest = 0; me.dailies++; }
                 More = DayScore > me.dailyBest;
                 me.dailyBest = Mathf.Max(me.dailyBest, DayScore);
                 break;
@@ -328,7 +355,7 @@ public class Game : MonoBehaviour
         Bed = w.Length > 0 ? Mathf.Max(0, Array.IndexOf(Beds, w[0])) : 0;
         foreach (string x in w.Skip(1)) bed.Add(int.Parse(x));
         Rebuild();
-        Wash(new Color(0.86f, 0.95f, 1f));
+        Wash(new Color(0.86f, 0.95f, 1f), 0);
         ui.Garden();
         Sfx.Song(book.chapters[0].song);
     }
@@ -403,6 +430,7 @@ public class Game : MonoBehaviour
         float k = 1f - Mathf.Exp(-Time.unscaledDeltaTime * 4f);
         cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, size, k);
         cam.transform.position = Vector3.Lerp(cam.transform.position, at, k);
+        Turn();
         foreach (var s in stains) s.color = Color.Lerp(s.color, new Color(wash.r, wash.g, wash.b, s.color.a), k);
         ui.Follow(seed.transform.position);
     }

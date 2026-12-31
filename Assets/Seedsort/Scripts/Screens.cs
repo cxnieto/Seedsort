@@ -22,7 +22,8 @@ public class Screens
     Image[] leaves;
     float shake, why;
     int chapter, number;
-    bool sure;
+    bool sure, retold, padTags;
+    string open;
 
     static Profile Me => Save.Me;
     public int Chosen { get; private set; }
@@ -56,6 +57,7 @@ public class Screens
         strip = null;
         carried.text = "";
         page = ui.Screen("Page");
+        page.gameObject.AddComponent<CanvasGroup>();
         back = goBack;
         return page;
     }
@@ -69,9 +71,13 @@ public class Screens
     /// A page that covers the drawing.
     RectTransform Leaf(string title, Action goBack, out TagButton bye)
     {
-        var p = Open(goBack);
+        // a page written again, with another chapter or another answer, does not come in again
+        bool again = open == title;
+        var p = Time.timeScale > 0f ? Open(goBack) : Over(goBack);
+        open = title;
         ui.Cover(p, Ui.Fade(Ui.Paper, 0.97f));
         var s = ui.Box(p, "Leaf", Ui.Middle, Vector2.zero, new Vector2(1920f, 1080f));
+        if (!again) s.gameObject.AddComponent<PageIn>();
         ui.Label(s, title, 78, Ui.Top, new Vector2(0f, 26f), new Vector2(1000f, 100f), Ui.Ink);
         ui.Picture(s, null, Ui.Top, new Vector2(0f, 128f), new Vector2(620f, 3f), Ui.Sepia);
         ui.Flowers(s, Ui.TopRight, new Vector2(-250f, 44f), 1, 60f, 1);
@@ -80,11 +86,22 @@ public class Screens
         return s;
     }
 
+    /// A page on top of a lesson that waits.
+    RectTransform Over(Action goBack)
+    {
+        if (over) { over.gameObject.SetActive(false); UnityEngine.Object.Destroy(over.gameObject); }
+        over = ui.Screen("Over");
+        over.gameObject.AddComponent<CanvasGroup>();
+        back = goBack;
+        return over;
+    }
+
     // ---- the cover ----------------------------------------------------------------------------------
 
     public void Title()
     {
         sure = false;
+        open = null;
         var p = Open(null);
         var s = ui.Box(p, "Cover", Ui.Middle, Vector2.zero, new Vector2(1920f, 1080f));
         ui.Picture(s, Ui.Sprite("logo"), Ui.TopLeft, new Vector2(84f, 40f), new Vector2(800f, 260f)).gameObject.AddComponent<Sway>();
@@ -105,7 +122,7 @@ public class Screens
         Add("Trophies", "paper", Me.feats.Count + " / 30", Trophies);
         var low = ui.Tag(s, "Options", Ui.TopLeft, new Vector2(130f, y), "paper", () => Options(0), 0.6f);
         ui.Tag(s, "Quit", Ui.TopLeft, new Vector2(400f, y), "paper", game.Quit, 0.6f);
-        ui.Label(p, "A game by Christian Xavier Nieto", 26, Ui.Bottom, new Vector2(520f, -26f), new Vector2(700f, 40f), Ui.Sepia, Face.Typed);
+        ui.Label(p, "A game by Christian Xavier Nieto", 26, Ui.Bottom, new Vector2(130f, -26f), new Vector2(700f, 40f), Ui.Sepia, Face.Typed);
         Focus(p, first);
     }
 
@@ -227,14 +244,15 @@ public class Screens
 
     void Options(int at)
     {
-        var s = Leaf("Options", Home, out _);
+        bool waiting = Time.timeScale <= 0f;
+        var s = Leaf("Options", waiting ? Pause : Home, out _);
         var rows = new List<TagButton>();
         void Row(string name, string value, Action go)
         {
             int i = rows.Count;
-            var b = ui.Sheet(s, new Vector2(460f, 164f + i * 96f), new Vector2(1000f, 88f), () => { go(); Options(i); });
-            ui.Label(b.face, name, 38, Ui.TopLeft, new Vector2(40f, 14f), new Vector2(600f, 54f), Ui.Ink, Face.Title, TextAnchor.MiddleLeft);
-            ui.Label(b.face, value, 34, Ui.TopRight, new Vector2(-44f, 14f), new Vector2(300f, 54f), Ui.Indigo, Face.Typed, TextAnchor.MiddleRight);
+            var b = ui.Sheet(s, new Vector2(460f, 158f + i * 88f), new Vector2(1000f, 82f), () => { go(); Options(i); });
+            ui.Label(b.face, name, 36, Ui.TopLeft, new Vector2(40f, 12f), new Vector2(600f, 54f), Ui.Ink, Face.Title, TextAnchor.MiddleLeft);
+            ui.Label(b.face, value, 32, Ui.TopRight, new Vector2(-44f, 12f), new Vector2(300f, 54f), Ui.Indigo, Face.Typed, TextAnchor.MiddleRight);
             rows.Add(b);
         }
         static float Step(float v) => v > 0.95f ? 0f : Mathf.Round((v + 0.1f) * 10f) / 10f;
@@ -244,11 +262,12 @@ public class Screens
         Row("Show the empty spots", On(Save.Spots), () => Save.Spots = !Save.Spots);
         Row("Bigger numbers", On(Save.Big), () => Save.Big = !Save.Big);
         Row("Less movement", On(Save.Calm), () => Save.Calm = !Save.Calm);
-        Row("Language", L.Spanish ? "Español" : "English", () => L.Spanish = !L.Spanish);
+        Row("Language", L.Spanish ? "Español" : "English", () => { L.Spanish = !L.Spanish; retold = waiting; });
         Row("Full screen", On(Screen.fullScreen), () => Screen.fullScreen = !Screen.fullScreen);
-        Row("Erase progress", sure ? "Sure?" : "", () => { if (sure) Save.Clear(); sure = !sure; });
+        Row("Follow the screen (VSync)", On(Save.Sync), () => Save.Sync = !Save.Sync);
+        if (!waiting) Row("Erase progress", sure ? "Sure?" : "", () => { if (sure) Save.Clear(); sure = !sure; });
         ui.Label(s, "Fonts: IM Fell English, Courier Prime and Caveat (OFL)", 24, Ui.Top, new Vector2(0f, 960f), new Vector2(1200f, 40f), Ui.Sepia, Face.Typed);
-        Focus(page, rows[at]);
+        Focus(waiting ? over : page, rows[at]);
     }
 
     // ---- a lesson -----------------------------------------------------------------------------------
@@ -278,7 +297,7 @@ public class Screens
             ui.Picture(play, null, Ui.TopLeft, new Vector2(52f, 164f), new Vector2(270f, 14f), Ui.Fade(Ui.Ink, 0.16f));
             clock = ui.Picture(play, null, Ui.TopLeft, new Vector2(52f, 164f), new Vector2(270f, 14f), Ui.Moss);
         }
-        else ui.Tag(play, "Pause", Ui.TopLeft, new Vector2(40f, 34f), "paper", () => { if (Time.timeScale > 0f) game.Pause(); }, 0.5f).hoverSelect = false;
+        ui.Tag(play, "Pause", Ui.TopLeft, new Vector2(40f, leaves == null ? 34f : 196f), "paper", () => { if (Time.timeScale > 0f) game.Pause(); }, 0.5f).hoverSelect = false;
         tray = ui.Box(play, "Tags", Ui.Bottom, new Vector2(0f, -40f), new Vector2(1800f, 110f));
         var band = ui.Picture(play, null, Ui.Bottom, new Vector2(0f, -158f), new Vector2(980f, 58f), Ui.Fade(Ui.Paper, 0.86f));
         strip = ui.Label(band.transform, "", 34, Ui.Middle, Vector2.zero, new Vector2(940f, 54f), Ui.Ink, Face.Italic);
@@ -326,16 +345,17 @@ public class Screens
         strip.text = q.ask == null ? "" : L.F(q.ask, q.arg);
         strip.transform.parent.gameObject.SetActive(strip.text != "");
         var want = q.Taps ? Array.Empty<string>() : q.tags;
-        if (tags.Length == want.Length && tags.Select(t => t.name).SequenceEqual(want)) return;
+        if (padTags == Controls.OnPad && tags.Length == want.Length && tags.Select(t => t.name).SequenceEqual(want)) return;
         foreach (var t in tags) UnityEngine.Object.Destroy(t.gameObject);
         bool sides = q.tags == Lesson.Sides;
+        padTags = Controls.OnPad;
         float scale = want.Length > 3 ? 0.94f : 0.88f, step = want.Length > 3 ? 412f : 400f;
         tags = want.Select((w, i) =>
         {
             int k = i;
-            string key = sides ? new[] { "‹ A  ", "S  ", "" }[i] : i + 1 + "  ";
+            string key = padTags ? sides ? new[] { "‹  ", "A  ", "" }[i] : "" : sides ? new[] { "‹ A  ", "S  ", "" }[i] : i + 1 + "  ";
             var b = ui.Tag(tray, w, Ui.Middle, new Vector2((i - (want.Length - 1) * 0.5f) * step, 0f), sides && i == 1 ? "manila" : i % 2 == 0 || sides ? "paper" : "manila", () => game.Pick(k), scale);
-            b.label.text = key + L.T(w) + (sides && i == 2 ? "  D ›" : "");
+            b.label.text = key + L.T(w) + (sides && i == 2 ? padTags ? "  ›" : "  D ›" : "");
             b.hoverSelect = false;
             b.navigation = new Navigation { mode = Navigation.Mode.None };
             return b;
@@ -389,17 +409,29 @@ public class Screens
 
     public void Pause()
     {
-        over = ui.Screen("Pause");
+        open = null;
+        Over(game.Resume);
         ui.Cover(over, Ui.Fade(Ui.Paper, 0.75f));
-        var c = ui.Card(over, Ui.Middle, Vector2.zero, new Vector2(640f, 620f));
+        var c = ui.Card(over, Ui.Middle, Vector2.zero, new Vector2(640f, 746f));
+        c.gameObject.AddComponent<PageIn>();
         ui.Label(c, "A pause", 78, Ui.Top, new Vector2(0f, 40f), new Vector2(540f, 100f), Ui.Ink);
         var first = ui.Tag(c, "Go on", Ui.Top, new Vector2(0f, 170f), "sage", game.Resume);
         ui.Tag(c, "Start again", Ui.Top, new Vector2(0f, 296f), "manila", game.Again);
-        ui.Tag(c, "Close the book", Ui.Top, new Vector2(0f, 422f), "paper", game.Menu);
+        ui.Tag(c, "Options", Ui.Top, new Vector2(0f, 422f), "paper", () => Options(0));
+        ui.Tag(c, "Close the book", Ui.Top, new Vector2(0f, 548f), "paper", game.Menu);
         Focus(over, first);
     }
 
-    public void Resume() { if (over) UnityEngine.Object.Destroy(over.gameObject); }
+    /// True when the lesson has to be written again, because the language is another one.
+    public bool Resume()
+    {
+        if (over) UnityEngine.Object.Destroy(over.gameObject);
+        (over, back, open) = (null, null, null);
+        PlayerPrefs.Save();
+        bool r = retold;
+        retold = false;
+        return r;
+    }
 
     // ---- the end ------------------------------------------------------------------------------------
 
@@ -414,7 +446,23 @@ public class Screens
         ui.Label(c, title, 72, Ui.Top, new Vector2(0f, 40f), new Vector2(800f, 90f), Ui.Ink);
         ui.Picture(c, null, Ui.Top, new Vector2(0f, 134f), new Vector2(520f, 3f), Ui.Sepia);
         float y = 160f;
-        if (mode == Game.Way.Plate) { ui.Flowers(c, Ui.Top, new Vector2(0f, y), stars, 150f); y += 170f; }
+        c.gameObject.AddComponent<PageIn>();
+        if (mode == Game.Way.Plate)
+        {
+            // the flowers are pressed one by one
+            ui.Flowers(c, Ui.Top, new Vector2(0f, y), 0, 150f);
+            var won = ui.Flowers(c, Ui.Top, new Vector2(0f, y), 3, 150f);
+            for (int i = 0; i < 3; i++)
+            {
+                int k = i;
+                if (i >= stars) { won[i].enabled = false; continue; }
+                var f = won[i].gameObject.AddComponent<Press>();
+                (f.after, f.landed) = (0.35f + i * 0.28f, () => Sfx.Petal(k));
+                won[i].rectTransform.pivot = Ui.Middle;
+                won[i].rectTransform.anchoredPosition += new Vector2(0f, -75f);
+            }
+            y += 170f;
+        }
         else { ui.Label(c, mode == Game.Way.Grove ? L.F("{0} tasks", game.Done) : L.F("{0} points", game.DayScore), 92, Ui.Top, new Vector2(0f, y), new Vector2(800f, 130f), Ui.Indigo, Face.Hand); y += 140f; }
         ui.Label(c, game.More && mode != Game.Way.Plate ? "your best yet" : "", 38, Ui.Top, new Vector2(0f, y - 14f), new Vector2(700f, 48f), Ui.Stamp, Face.Italic);
         int n = Seeds.Core.Tree.Count(l.tree.root), h = Seeds.Core.Tree.Height(l.tree.root);
@@ -441,7 +489,7 @@ public class Screens
             int ch = Profile.ChapterOf(game.Plate), g = Me.Growth(ch);
             ui.Picture(c, game.Book.chapters[ch].growth[Mathf.Max(0, g - 1)], Ui.TopLeft, new Vector2(520f, 466f), new Vector2(330f, 440f), g == 0 ? Ui.Fade(Color.white, 0.18f) : Color.white);
             if (g > game.Before) ui.Label(c, "it has grown!", 38, Ui.TopLeft, new Vector2(530f, 900f), new Vector2(310f, 44f), Ui.Stamp, Face.Italic);
-            if (stars > 0) { var stamp = ui.Picture(p, Ui.Sprite("stamp"), Ui.Middle, new Vector2(500f, 380f), new Vector2(520f, 211f), Ui.Fade(Color.white, 0.8f)); stamp.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 9f); }
+            if (stars > 0) { var stamp = ui.Picture(p, Ui.Sprite("stamp"), Ui.Middle, new Vector2(500f, 380f), new Vector2(520f, 211f), Ui.Fade(Color.white, 0.8f)); stamp.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 9f); var press = stamp.gameObject.AddComponent<Press>(); (press.after, press.landed) = (0.5f + stars * 0.28f, Sfx.Thump); }
         }
         Focus(page, first);
     }

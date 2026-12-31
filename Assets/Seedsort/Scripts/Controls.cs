@@ -5,6 +5,18 @@ public static class Controls
 {
     static Keyboard K => Keyboard.current;
     static Gamepad G => Gamepad.current;
+    /// The gamepad was the last thing touched, so the tags name its buttons.
+    public static bool OnPad { get; private set; }
+    /// The gamepad in use was unplugged or ran out of battery a moment ago.
+    public static bool Lost { get; private set; }
+
+    public static void Tick()
+    {
+        Lost = OnPad && G == null;
+        if (Lost || K?.anyKey.wasPressedThisFrame == true || Moved || Mouse.current?.leftButton.wasPressedThisFrame == true) OnPad = false;
+        else if (G is { } g && (g.leftStick.ReadValue().sqrMagnitude > 0.25f || g.dpad.ReadValue() != Vector2.zero || g.buttonSouth.isPressed || g.startButton.isPressed)) OnPad = true;
+    }
+
     static bool Down(Key k) => K != null && K[k].wasPressedThisFrame;
 
     public static bool Left => Down(Key.A) || Down(Key.LeftArrow) || G is { } g && (g.dpad.left.wasPressedThisFrame || g.leftStick.left.wasPressedThisFrame);

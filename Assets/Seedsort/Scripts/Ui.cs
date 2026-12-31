@@ -43,6 +43,15 @@ public class Ui
         return made[key] = UnityEngine.Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), Middle, 100f, 0, SpriteMeshType.FullRect, Vector4.one * border);
     }
 
+    /// The drawings around the tree: one plate for every chapter and the last one for the cover.
+    public static Sprite Plate(int i)
+    {
+        string key = "plate" + i;
+        if (made.TryGetValue(key, out var old) && old) return old;
+        var tex = Resources.Load<Texture2D>("Pages/" + i);
+        return made[key] = UnityEngine.Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), Middle, tex.height / 14f, 0, SpriteMeshType.FullRect);
+    }
+
     public RectTransform Box(Transform parent, string name, Vector2 anchor, Vector2 at, Vector2 size)
     {
         var rect = (RectTransform)new GameObject(name, typeof(RectTransform)).transform;
@@ -58,6 +67,7 @@ public class Ui
         var rect = Box(Root, name, Middle, Vector2.zero, Vector2.zero);
         rect.anchorMin = Vector2.zero;
         rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
         return rect;
     }
 
@@ -131,8 +141,10 @@ public class Ui
         return b;
     }
 
-    public void Flowers(Transform parent, Vector2 anchor, Vector2 at, int on, float size, int of = 3)
+    public Image[] Flowers(Transform parent, Vector2 anchor, Vector2 at, int on, float size, int of = 3)
     {
-        for (int i = 0; i < of; i++) Picture(parent, Sprite(i < on ? "flower_on" : "flower_off"), anchor, at + Vector2.right * ((anchor.x == 0.5f ? i - (of - 1) * 0.5f : i) * size * 1.05f), Vector2.one * size);
+        var all = new Image[of];
+        for (int i = 0; i < of; i++) all[i] = Picture(parent, Sprite(i < on ? "flower_on" : "flower_off"), anchor, at + Vector2.right * ((anchor.x == 0.5f ? i - (of - 1) * 0.5f : i) * size * 1.05f), Vector2.one * size);
+        return all;
     }
 }

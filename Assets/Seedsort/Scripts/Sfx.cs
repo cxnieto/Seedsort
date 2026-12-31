@@ -3,7 +3,7 @@ using UnityEngine;
 public static class Sfx
 {
     const int Rate = 44100;
-    static AudioSource source, music;
+    static AudioSource source, soft, music, last;
     static AudioClip drop, wrong, grow, win, lose, click, thump;
     static AudioClip[] steps;
 
@@ -18,6 +18,11 @@ public static class Sfx
         Object.DontDestroyOnLoad(holder);
         source = holder.AddComponent<AudioSource>();
         source.playOnAwake = false;
+        soft = holder.AddComponent<AudioSource>();
+        soft.playOnAwake = false;
+        last = holder.AddComponent<AudioSource>();
+        (last.loop, last.playOnAwake) = (true, false);
+        holder.AddComponent<Ticker>().tick = Turn;
 
         float[] scale = { 392f, 440f, 493.9f, 587.3f, 659.3f, 784f, 880f, 987.8f };
         steps = new AudioClip[scale.Length];
@@ -54,12 +59,23 @@ public static class Sfx
         Ensure();
         if (song == clip && music.isPlaying) return;
         song = clip;
-        if (!clip) { music.Stop(); return; }
+        (last, music) = (music, last);
         music.clip = clip;
-        music.Play();
+        music.volume = 0f;
+        if (clip) music.Play(); else music.Stop();
     }
 
-    public static void Levels() { Ensure(); source.volume = Save.Sound; music.volume = Save.Music * 0.7f; }
+    /// One song leaves while the other comes in.
+    static void Turn()
+    {
+        float d = Time.unscaledDeltaTime * 0.8f, full = Save.Music * 0.7f * (Time.timeScale > 0f ? 1f : 0.45f);
+        music.volume = Mathf.MoveTowards(music.volume, full, d);
+        if (!last.isPlaying) return;
+        last.volume = Mathf.MoveTowards(last.volume, 0f, d);
+        if (last.volume <= 0f) last.Stop();
+    }
+
+    public static void Levels() { Ensure(); source.volume = soft.volume = Save.Sound; }
 
     static AudioClip Make(float seconds, System.Func<float, float, float> f)
     {
@@ -71,11 +87,7 @@ public static class Sfx
         return clip;
     }
 
-    static void Play(AudioClip clip, float jitter = 0f)
-    {
-        source.pitch = 1f + Random.Range(-jitter, jitter);
-        source.PlayOneShot(clip);
-    }
+    static void Play(AudioClip clip) => source.PlayOneShot(clip);
 
     public static void Init() => Ensure();
     public static void Drop() { Ensure(); Play(drop); }
@@ -84,6 +96,7 @@ public static class Sfx
     public static void Grow() { Ensure(); Play(grow); }
     public static void Win() { Ensure(); Play(win); }
     public static void Lose() { Ensure(); Play(lose); }
-    public static void Click() { Ensure(); Play(click, 0.1f); }
+    public static void Click() { Ensure(); soft.pitch = Random.Range(0.9f, 1.1f); soft.PlayOneShot(click); }
+    public static void Petal(int i) => Step(2 + i * 2);
     public static void Thump() { Ensure(); Play(thump); }
 }
